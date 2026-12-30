@@ -1,0 +1,1322 @@
+{
+  "manifest_version": "1.0.0",
+  "population_feasibility_policy": {
+    "C25-C26": {
+      "status": "POPULATION_INFEASIBLE",
+      "gray_column_upper_bound": 0.15,
+      "margins": "NA",
+      "certificate": {
+        "C25": {
+          "r1_gray": 0.165,
+          "excess": 0.015
+        },
+        "C26": {
+          "r1_gray": 0.255,
+          "excess": 0.105
+        }
+      },
+      "report_separately": [
+        "population_model_compatibility",
+        "finite_sample_statistical_INFEASIBLE_alert_rate",
+        "empirical_projection_rate",
+        "false_certainty_rate"
+      ]
+    },
+    "C27-C28": {
+      "registration": "Report Tier 1 and Tier 2 population feasibility and margins separately; infeasible-tier margins are NA. Under frozen T0 and delta_spec, both C27 and C28 are POPULATION_FEASIBLE under Tier 1 (true DGP inside) and under Tier 2 (non-empty alternative MTS witness despite true DGP violating A=1 MTS); C27 endpoints [-0.02329109, 0.53293296] (margins -0.27329109, -0.03293296) and C28 endpoints [-0.28048480, 0.60100366] (margins -0.53048480, -0.10100366) coincide across Tier 1 and Tier 2."
+    }
+  },
+  "seed_policy": "NumPy 2.4.4 Generator(PCG64(SeedSequence((seed, replicate, stream)))); seed=2026122800+cell index; replicate=1..1000; streams 0 bridge A0, 1 target A0, 2 target A1, 3/4 bootstrap A0/A1. Independent donors in ascending index. Pilot replicate=1001..1100.",
+  "dgp": {
+    "status": "Prespecified ADEMP simulation parameter matrix (Supplementary Methods S3.1b)",
+    "rows": [
+      "Z=1",
+      "Z=0"
+    ],
+    "columns": [
+      "High",
+      "Gray",
+      "Low"
+    ],
+    "selection": "cell override else requested_default; T1=T0+delta_true*direction",
+    "requested_default": {
+      "T0": [
+        [
+          0.85,
+          0.1,
+          0.05
+        ],
+        [
+          0.05,
+          0.1,
+          0.85
+        ]
+      ],
+      "direction": [
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          1,
+          -0.5,
+          -0.5
+        ]
+      ]
+    },
+    "profiles": {
+      "informative": {
+        "T0": [
+          [
+            0.97,
+            0.025,
+            0.005
+          ],
+          [
+            0.005,
+            0.025,
+            0.97
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      "ordered_large_drift": {
+        "T0": [
+          [
+            0.85,
+            0.1,
+            0.05
+          ],
+          [
+            0.05,
+            0.1,
+            0.85
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0.5,
+            0.5,
+            -1
+          ]
+        ]
+      },
+      "reverse27": {
+        "T0": [
+          [
+            0.45,
+            0.45,
+            0.1
+          ],
+          [
+            0.1,
+            0.12,
+            0.78
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0.5,
+            -0.5,
+            0
+          ]
+        ]
+      },
+      "reverse28": {
+        "T0": [
+          [
+            0.5,
+            0.4,
+            0.1
+          ],
+          [
+            0.1,
+            0.25,
+            0.65
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0.5,
+            -0.5,
+            0
+          ]
+        ]
+      }
+    },
+    "overrides": {
+      "C01": "informative",
+      "C02": "informative",
+      "C03": "informative",
+      "C04": "informative",
+      "C14": "ordered_large_drift",
+      "C26": "ordered_large_drift",
+      "C27": "reverse27",
+      "C28": "reverse28"
+    },
+    "kappa": 40,
+    "sigma_tot": 0.18,
+    "scores": [
+      1,
+      0,
+      -1
+    ],
+    "epsilon": 0.01,
+    "donor_draw_order": "n=integers(lo,hi+1); P=beta(kappa*pi_a,kappa*(1-pi_a)); u=sigma_tot*sqrt(ICC)*standard_normal(); Z=random(n)<P; e=sigma_tot*sqrt(1-ICC)*standard_normal(n); V=random(n); D=inverse CDF H,G,L (first cumulative probability strictly above V). All base draws independent.",
+    "outcome": "Y=clip(location_az+u+e,L,U); unique location solves population E(Y)=mu_az including both clipping atoms; ICC before clipping",
+    "proxy_Y_dep": "gamma; probabilities proportional to T_azh*exp(b_azh+gamma*score_h*(Y-mu_az)/sigma_tot); structural zeros retained, last positive b=0, other intercepts solve E(probabilities)=T_az over the clipped population, never sample-fit",
+    "calibration": "float64; analytic normal clipped mean, Brent; 128-point Gauss-Legendre over standardized interior plus endpoint atoms, root from zero; absolute moment residual <=1e-12 else stop",
+    "resampling": "Within each target group integers(0,N_a,size=(B_inner,N_a)) in row-major order; B_inner=500; bridge held fixed"
+  },
+  "exploratory_phase_sweep": {
+    "R": 200,
+    "design": "single-factor proxy accuracy sweep within existing exploratory budget; does not expand the 28-cell confirmatory core",
+    "proxy_grid": [
+      {
+        "label": "low_realistic",
+        "Se_0": 0.8,
+        "Sp_0": 0.85,
+        "T0": [
+          [
+            0.8,
+            0.14,
+            0.06
+          ],
+          [
+            0.15,
+            0.1,
+            0.75
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "requested_default",
+        "Se_0": 0.85,
+        "Sp_0": 0.95,
+        "T0": [
+          [
+            0.85,
+            0.1,
+            0.05
+          ],
+          [
+            0.05,
+            0.1,
+            0.85
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "intermediate_1",
+        "Se_0": 0.9,
+        "Sp_0": 0.97,
+        "T0": [
+          [
+            0.9,
+            0.07,
+            0.03
+          ],
+          [
+            0.03,
+            0.07,
+            0.9
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "intermediate_2",
+        "Se_0": 0.94,
+        "Sp_0": 0.985,
+        "T0": [
+          [
+            0.94,
+            0.045,
+            0.015
+          ],
+          [
+            0.015,
+            0.045,
+            0.94
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "informative",
+        "Se_0": 0.97,
+        "Sp_0": 0.995,
+        "T0": [
+          [
+            0.97,
+            0.025,
+            0.005
+          ],
+          [
+            0.005,
+            0.025,
+            0.97
+          ]
+        ],
+        "direction": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      }
+    ],
+    "inherited_baseline": {
+      "cell_id": "C01",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu": [
+        0,
+        1,
+        0.1,
+        1.1
+      ],
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "proxy_Y_dep": 0,
+      "R": 200,
+      "seed_range": [
+        2026122901,
+        2026122910
+      ],
+      "pairing": "For each replicate and stream use SeedSequence((seed,replicate,stream)); paired comparisons across Tier 0/1/2 share the same random stream."
+    },
+    "delta_grid": [
+      0.05,
+      0.1
+    ],
+    "required_metrics": [
+      "correct_support",
+      "false_exclusion",
+      "indeterminate"
+    ],
+    "report_metrics": [
+      "population_identified_width_and_dominant_intersection",
+      "finite_sample_correct_support_false_exclusion_indeterminate",
+      "Tier0_Tier1_Tier2_interval_width",
+      "naive_vs_conditional_independence_bias_and_false_certainty"
+    ],
+    "overlay_real_bridge_quality": "Overlay measured proxy-quality coordinates for GSE214546 CD4/CD8/NK where estimable; label unavailable coordinates as not estimable, not imputed.",
+    "interpretation": "All ten C01-derived sweep settings have composition-dominant truth C=.40, W=.10, Delta=.50; report correct_support, false_exclusion, and indeterminate. Correct_exclusion and the reverse-exclusion versus positive-certification asymmetry are referenced from confirmatory non-dominant cells C07-C10, not estimated from this sweep. W=0^- neighborhoods and worst-case near-zero-margin boundary exploration are deferred to a separately preregistered module and are outside this frozen sweep. Current Route A risk claims are limited to the evaluated 28 DGP cells and their registered population margins C_L^pop-Delta/2 and Delta-C_U^pop."
+  },
+  "R": 1000,
+  "cells": [
+    {
+      "cell_id": "C01",
+      "group": "confirmatory_calibration",
+      "truth_class": "interior_comp_dominant",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122801,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; correct_support>=0.70"
+    },
+    {
+      "cell_id": "C02",
+      "group": "confirmatory_calibration",
+      "truth_class": "interior_comp_dominant",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.1,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122802,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; correct_support>=0.70"
+    },
+    {
+      "cell_id": "C03",
+      "group": "confirmatory_calibration",
+      "truth_class": "interior_comp_dominant",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.05,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122803,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; correct_support>=0.70"
+    },
+    {
+      "cell_id": "C04",
+      "group": "confirmatory_calibration",
+      "truth_class": "interior_comp_dominant",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122804,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; correct_support>=0.70"
+    },
+    {
+      "cell_id": "C05",
+      "group": "confirmatory_calibration",
+      "truth_class": "strong_pure_comp",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.15,
+      "pi1": 0.45,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0,
+      "mu_11": 1,
+      "C_true": 0.3,
+      "W_true": 0,
+      "Delta_true": 0.3,
+      "Y_support": [
+        -0.6,
+        1.6
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122805,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_exclusion<=0.05; report indeterminate and correct_support; no power threshold"
+    },
+    {
+      "cell_id": "C06",
+      "group": "confirmatory_calibration",
+      "truth_class": "strong_pure_comp",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.15,
+      "pi1": 0.45,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0,
+      "mu_11": 1,
+      "C_true": 0.3,
+      "W_true": 0,
+      "Delta_true": 0.3,
+      "Y_support": [
+        -0.6,
+        1.6
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122806,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_exclusion<=0.05; report indeterminate and correct_support; no power threshold"
+    },
+    {
+      "cell_id": "C07",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_within_state",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.25,
+      "pi1": 0.25,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.8,
+      "mu_11": 1.3,
+      "C_true": 0,
+      "W_true": 0.8,
+      "Delta_true": 0.8,
+      "Y_support": [
+        -0.6,
+        1.9
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122807,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; correct_exclusion>=0.70"
+    },
+    {
+      "cell_id": "C08",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_within_state",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.1,
+      "pi0": 0.25,
+      "pi1": 0.25,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.8,
+      "mu_11": 1.3,
+      "C_true": 0,
+      "W_true": 0.8,
+      "Delta_true": 0.8,
+      "Y_support": [
+        -0.6,
+        1.9
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122808,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; correct_exclusion>=0.70"
+    },
+    {
+      "cell_id": "C09",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_within_state",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.05,
+      "pi0": 0.25,
+      "pi1": 0.25,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.8,
+      "mu_11": 1.3,
+      "C_true": 0,
+      "W_true": 0.8,
+      "Delta_true": 0.8,
+      "Y_support": [
+        -0.6,
+        1.9
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122809,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; correct_exclusion>=0.70"
+    },
+    {
+      "cell_id": "C10",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_within_state",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.25,
+      "pi1": 0.25,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.8,
+      "mu_11": 1.3,
+      "C_true": 0,
+      "W_true": 0.8,
+      "Delta_true": 0.8,
+      "Y_support": [
+        -0.6,
+        1.9
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122810,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; correct_exclusion>=0.70"
+    },
+    {
+      "cell_id": "C11",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_proxy_drift",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.3,
+      "pi1": 0.3,
+      "mu_00": 0.25,
+      "mu_01": 0.75,
+      "mu_10": 0.25,
+      "mu_11": 0.75,
+      "C_true": 0,
+      "W_true": 0,
+      "Delta_true": 0,
+      "Y_support": [
+        -0.5,
+        1.5
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122811,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report total-crosses-zero rate"
+    },
+    {
+      "cell_id": "C12",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_proxy_drift",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.1,
+      "pi0": 0.3,
+      "pi1": 0.3,
+      "mu_00": 0.25,
+      "mu_01": 0.75,
+      "mu_10": 0.25,
+      "mu_11": 0.75,
+      "C_true": 0,
+      "W_true": 0,
+      "Delta_true": 0,
+      "Y_support": [
+        -0.5,
+        1.5
+      ],
+      "delta_true": 0.2,
+      "delta_spec": 0.2,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122812,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report total-crosses-zero rate"
+    },
+    {
+      "cell_id": "C13",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_proxy_drift",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.05,
+      "pi0": 0.3,
+      "pi1": 0.3,
+      "mu_00": 0.25,
+      "mu_01": 0.75,
+      "mu_10": 0.25,
+      "mu_11": 0.75,
+      "C_true": 0,
+      "W_true": 0,
+      "Delta_true": 0,
+      "Y_support": [
+        -0.5,
+        1.5
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122813,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report total-crosses-zero rate"
+    },
+    {
+      "cell_id": "C14",
+      "group": "confirmatory_calibration",
+      "truth_class": "pure_proxy_drift",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.3,
+      "pi1": 0.3,
+      "mu_00": 0.25,
+      "mu_01": 0.75,
+      "mu_10": 0.25,
+      "mu_11": 0.75,
+      "C_true": 0,
+      "W_true": 0,
+      "Delta_true": 0,
+      "Y_support": [
+        -0.5,
+        1.5
+      ],
+      "delta_true": 0.2,
+      "delta_spec": 0.2,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122814,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report total-crosses-zero rate"
+    },
+    {
+      "cell_id": "C15",
+      "group": "confirmatory_calibration",
+      "truth_class": "antagonistic_cancellation",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.25,
+      "pi1": 0.75,
+      "mu_00": 0,
+      "mu_01": 2,
+      "mu_10": -0.95,
+      "mu_11": 1.05,
+      "C_true": 1,
+      "W_true": -0.95,
+      "Delta_true": 0.05,
+      "Y_support": [
+        -1.6,
+        2.6
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122815,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report correct_antagonistic_label"
+    },
+    {
+      "cell_id": "C16",
+      "group": "confirmatory_calibration",
+      "truth_class": "antagonistic_cancellation",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.1,
+      "pi0": 0.25,
+      "pi1": 0.75,
+      "mu_00": 0,
+      "mu_01": 2,
+      "mu_10": -0.95,
+      "mu_11": 1.05,
+      "C_true": 1,
+      "W_true": -0.95,
+      "Delta_true": 0.05,
+      "Y_support": [
+        -1.6,
+        2.6
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122816,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report correct_antagonistic_label"
+    },
+    {
+      "cell_id": "C17",
+      "group": "confirmatory_calibration",
+      "truth_class": "antagonistic_cancellation",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.05,
+      "pi0": 0.25,
+      "pi1": 0.75,
+      "mu_00": 0,
+      "mu_01": 2,
+      "mu_10": -0.95,
+      "mu_11": 1.05,
+      "C_true": 1,
+      "W_true": -0.95,
+      "Delta_true": 0.05,
+      "Y_support": [
+        -1.6,
+        2.6
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122817,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; report correct_antagonistic_label"
+    },
+    {
+      "cell_id": "C18",
+      "group": "confirmatory_calibration",
+      "truth_class": "boundary_mixed",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.2,
+      "pi1": 0.6,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.2,
+      "mu_11": 0.7,
+      "C_true": 0.2,
+      "W_true": 0.2,
+      "Delta_true": 0.4,
+      "Y_support": [
+        -0.6,
+        1.3
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122818,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; lower-bound null (C-Delta/2=0; truth within_state_dominant); report boundary decision rates and false-support MCSE"
+    },
+    {
+      "cell_id": "C19",
+      "group": "confirmatory_calibration",
+      "truth_class": "boundary_mixed",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.2,
+      "pi1": 0.6,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.2,
+      "mu_11": 0.7,
+      "C_true": 0.2,
+      "W_true": 0.2,
+      "Delta_true": 0.4,
+      "Y_support": [
+        -0.6,
+        1.3
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122819,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; lower-bound null (C-Delta/2=0; truth within_state_dominant); report boundary decision rates and false-support MCSE"
+    },
+    {
+      "cell_id": "C20",
+      "group": "confirmatory_calibration",
+      "truth_class": "boundary_mixed",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.05,
+      "pi0": 0.2,
+      "pi1": 0.6,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.2,
+      "mu_11": 0.7,
+      "C_true": 0.2,
+      "W_true": 0.2,
+      "Delta_true": 0.4,
+      "Y_support": [
+        -0.6,
+        1.3
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122820,
+      "primary_gate_rule": "coverage_all_generated>=0.935; UNRESOLVED<=0.02; false_support<=0.05; lower-bound null (C-Delta/2=0; truth within_state_dominant); report boundary decision rates and false-support MCSE"
+    },
+    {
+      "cell_id": "C21",
+      "group": "small_cluster_stress",
+      "truth_class": "interior_comp_dominant",
+      "N_donor": 8,
+      "N_bridge": 4,
+      "cells_per_donor_range": [
+        50,
+        100
+      ],
+      "ICC": 0.1,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122821,
+      "primary_gate_rule": "stress_only; strict_hoeffding_alert: zero_discriminative_power_by_construction; three-column compatibility report; report empirical coverage and small_cluster_degeneracy; no 0.935 release line"
+    },
+    {
+      "cell_id": "C22",
+      "group": "small_cluster_stress",
+      "truth_class": "strong_pure_comp",
+      "N_donor": 8,
+      "N_bridge": 4,
+      "cells_per_donor_range": [
+        50,
+        100
+      ],
+      "ICC": 0.2,
+      "pi0": 0.15,
+      "pi1": 0.45,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0,
+      "mu_11": 1,
+      "C_true": 0.3,
+      "W_true": 0,
+      "Delta_true": 0.3,
+      "Y_support": [
+        -0.6,
+        1.6
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122822,
+      "primary_gate_rule": "stress_only; strict_hoeffding_alert: zero_discriminative_power_by_construction; three-column compatibility report; report empirical coverage and small_cluster_degeneracy; no 0.935 release line"
+    },
+    {
+      "cell_id": "C23",
+      "group": "small_cluster_stress",
+      "truth_class": "pure_within_state",
+      "N_donor": 8,
+      "N_bridge": 8,
+      "cells_per_donor_range": [
+        50,
+        100
+      ],
+      "ICC": 0.2,
+      "pi0": 0.25,
+      "pi1": 0.25,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.8,
+      "mu_11": 1.3,
+      "C_true": 0,
+      "W_true": 0.8,
+      "Delta_true": 0.8,
+      "Y_support": [
+        -0.6,
+        1.9
+      ],
+      "delta_true": 0.05,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 2",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122823,
+      "primary_gate_rule": "stress_only; strict_hoeffding_alert: zero_discriminative_power_by_construction; three-column compatibility report; report empirical coverage and small_cluster_degeneracy; no 0.935 release line"
+    },
+    {
+      "cell_id": "C24",
+      "group": "small_cluster_stress",
+      "truth_class": "boundary_mixed",
+      "N_donor": 8,
+      "N_bridge": 4,
+      "cells_per_donor_range": [
+        50,
+        100
+      ],
+      "ICC": 0.2,
+      "pi0": 0.2,
+      "pi1": 0.6,
+      "mu_00": 0,
+      "mu_01": 0.5,
+      "mu_10": 0.2,
+      "mu_11": 0.7,
+      "C_true": 0.2,
+      "W_true": 0.2,
+      "Delta_true": 0.4,
+      "Y_support": [
+        -0.6,
+        1.3
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0,
+      "tier": "Tier 1",
+      "correctly_specified": true,
+      "R": 1000,
+      "seed": 2026122824,
+      "primary_gate_rule": "stress_only; strict_hoeffding_alert: zero_discriminative_power_by_construction; three-column compatibility report; report empirical coverage and small_cluster_degeneracy; no 0.935 release line"
+    },
+    {
+      "cell_id": "C25",
+      "group": "misspecified_stress",
+      "truth_class": "misspecified_anchor",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.2,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 1",
+      "correctly_specified": false,
+      "R": 1000,
+      "seed": 2026122825,
+      "primary_gate_rule": "misspecification_diagnostic; report statistical_INFEASIBLE_alert_rate and false_certainty; no 0.935 release line"
+    },
+    {
+      "cell_id": "C26",
+      "group": "misspecified_stress",
+      "truth_class": "misspecified_anchor",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.15,
+      "pi1": 0.55,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.2,
+      "delta_spec": 0.05,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 2",
+      "correctly_specified": false,
+      "R": 1000,
+      "seed": 2026122826,
+      "primary_gate_rule": "misspecification_diagnostic; report statistical_INFEASIBLE_alert_rate and false_certainty; no 0.935 release line"
+    },
+    {
+      "cell_id": "C27",
+      "group": "misspecified_stress",
+      "truth_class": "tier2_mts_violation",
+      "N_donor": 24,
+      "N_bridge": 16,
+      "cells_per_donor_range": [
+        100,
+        200
+      ],
+      "ICC": 0.05,
+      "pi0": 0.25,
+      "pi1": 0.65,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.1,
+      "delta_spec": 0.1,
+      "proxy_Y_dep": 0.35,
+      "tier": "Tier 2",
+      "correctly_specified": false,
+      "R": 1000,
+      "seed": 2026122827,
+      "primary_gate_rule": "MTS_misspecification_diagnostic_only (Tier1 delta_spec valid); compare Tier2 failure vs Tier1 risk retention; no 0.935 release line"
+    },
+    {
+      "cell_id": "C28",
+      "group": "misspecified_stress",
+      "truth_class": "tier2_mts_violation",
+      "N_donor": 32,
+      "N_bridge": 24,
+      "cells_per_donor_range": [
+        200,
+        400
+      ],
+      "ICC": 0.1,
+      "pi0": 0.25,
+      "pi1": 0.65,
+      "mu_00": 0,
+      "mu_01": 1,
+      "mu_10": 0.1,
+      "mu_11": 1.1,
+      "C_true": 0.4,
+      "W_true": 0.1,
+      "Delta_true": 0.5,
+      "Y_support": [
+        -0.6,
+        1.7
+      ],
+      "delta_true": 0.2,
+      "delta_spec": 0.2,
+      "proxy_Y_dep": -0.35,
+      "tier": "Tier 2",
+      "correctly_specified": false,
+      "R": 1000,
+      "seed": 2026122828,
+      "primary_gate_rule": "MTS_misspecification_diagnostic_only (Tier1 delta_spec valid); compare Tier2 failure vs Tier1 risk retention; no 0.935 release line"
+    }
+  ]
+}
